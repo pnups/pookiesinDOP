@@ -21,7 +21,7 @@ CHIIKAWA_PATH = os.path.join(IMAGE_DIR, "chiikawa.png")
 
 # 구글 시트 데이터 불러오기 (실시간 반영)
 SHEET_ID = "1pJjFiQIXqgd0Kldhuk1fN29Mhr9W_DN2GV22sk8d-JI" 
-SHEET_URL = f"https://docs.google.com/spreadsheets/d/1pJjFiQIXqgd0Kldhuk1fN29Mhr9W_DN2GV22sk8d-JI/export?format=csv
+SHEET_URL = f"https://docs.google.com/spreadsheets/d/1pJjFiQIXqgd0Kldhuk1fN29Mhr9W_DN2GV22sk8d-JI/export?format=csv"
 
 # 10초마다 구글 시트 변경사항을 새로고침하여 반영합니다.
 @st.cache_data(ttl=10)
