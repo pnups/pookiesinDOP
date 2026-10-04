@@ -12,11 +12,11 @@ st.markdown(
     header {visibility: hidden;}
     [data-testid="stHeader"] {display: none !important;}
     
-    /* ⭐ 추가됨: 사진 크기/비율 고정 및 예쁘게 자르기 */
     [data-testid="stImage"] img {
-        aspect-ratio: 1 / 1;  /* 1:1 정사각형 비율 (모바일 최적화) */
-        object-fit: cover;    /* 찌그러지지 않고 꽉 차게 잘림 */
+        aspect-ratio: 1 / 1;  /* 1:1 정사각형 틀 유지 */
+        object-fit: contain;  /* 💖 cover -> contain 으로 변경! 절대 안 잘림 */
         border-radius: 12px;  /* 모서리를 둥글게 처리 */
+        background-color: transparent; /* 빈 공간은 투명하게 */
     }
     </style>
     """,
