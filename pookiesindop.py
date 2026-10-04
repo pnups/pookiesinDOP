@@ -99,5 +99,4 @@ if input_name:
                     st.warning("사진 파일을 찾을 수 없습니다.")
     else:
         st.info("모르는 사람입니당")
-    if os.path.exists(CHIIKAWA_PATH):
-      st.image(CHIIKAWA_PATH, use_container_width=True)
+
