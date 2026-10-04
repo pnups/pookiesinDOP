@@ -1,8 +1,8 @@
 import streamlit as st
 
-st.title("이름 검색 프로그램")
+st.title("당신의 이름은!?")
 
-# 이름별 딕셔너리 데이터 (작성하신 내용 그대로)
+# 이름별 딕셔너리 데이터
 responses = {
     "제효령": (
         "당신은 천탁을 좋아하는 사람입니다. 구구향에서 꼭 유육돤 덮밥을"
@@ -28,11 +28,9 @@ responses = {
     ),
 }
 
-# input() 대신 웹 입력창 사용
 name = st.text_input("당신의 이름은?").strip()
 
-# 이름을 입력하면 이전 결과를 자동으로 지우고 새로 출력해 줍니다. (clear_output 대체)
 if name:
     result = responses.get(name, "모르는 사람입니당")
-    st.write(f"**입력한 이름:** {name}")
-    st.info(f"**결과:** {result}")
+    # '입력한 이름:' 및 '결과:' 문구를 제거하고 내용만 출력합니다.
+    st.info(result)
