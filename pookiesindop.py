@@ -24,7 +24,7 @@ st.set_page_config(page_title="너는 누구인가? | PNU 철학과", page_icon=
 BASE_DIR = Path(__file__).resolve().parent
 IMAGE_DIR = BASE_DIR / "images"
 SHEET_ID = "1pJjFiQIXqgd0Kldhuk1fN29Mhr9W_DN2GV22sk8d-JI"
-SHEET_URL = f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/export?format=csv"
+SHEET_URL = f"https://docs.google.com/spreadsheets/d/1pJjFiQIXqgd0Kldhuk1fN29Mhr9W_DN2GV22sk8d-JI/export?format=csv"
 
 
 @st.cache_data(ttl=10)
