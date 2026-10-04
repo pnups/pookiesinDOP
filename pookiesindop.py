@@ -114,7 +114,7 @@ st.markdown(
     [data-testid="stImage"] { margin: 18px auto 0; max-width: 460px; }
     [data-testid="stImage"] img {
         display: block; width: 100%; max-height: 440px;
-        object-fit: contain; border-radius: 9px; background: #fff;
+        object-fit: contain; border-radius: 9px; background: rgba(255, 255, 255, .72);;
     }
     @media (max-width: 640px) {
         [data-testid="stAppViewContainer"] {
