@@ -2,6 +2,23 @@ import base64
 import os
 import streamlit as st
 
+import streamlit as st
+
+# Streamlit 상단 헤더, 메뉴, 깃허브 연동 툴바 및 푸터 전체 숨기기
+st.markdown(
+    """
+    <style>
+    #MainMenu {visibility: hidden;}
+    footer {visibility: hidden;}
+    header {visibility: hidden;}
+    [data-testid="stHeader"] {display: none !important;}
+    [data-testid="stToolbar"] {display: none !important;}
+    [data-testid="stDecoration"] {display: none !important;}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 IMAGE_DIR = "images"
 CHIIKAWA_PATH = os.path.join(IMAGE_DIR, "chiikawa.png")
 
