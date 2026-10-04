@@ -11,7 +11,11 @@ import pandas as pd
 import streamlit as st
 
 
-st.set_page_config(page_title="철학과 사람들", page_icon="📖", layout="centered")
+# ⭐ 카카오톡 공유 제목 / 웹 브라우저 탭 이름 변경 (무조건 최상단에 작성!)
+st.set_page_config(
+    page_title="철학과 칭구들",  # 카카오톡에 뜰 제목
+    page_icon="💌",           # 웹 탭에 뜰 아이콘
+)
 
 IMAGE_DIR = Path(__file__).resolve().parent / "images"
 SHEET_ID = "1pJjFiQIXqgd0Kldhuk1fN29Mhr9W_DN2GV22sk8d-JI"
