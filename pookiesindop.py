@@ -12,19 +12,21 @@ st.markdown(
     header {visibility: hidden;}
     [data-testid="stHeader"] {display: none !important;}
     
-    /* ⭐ 사진이 들어가는 투명한 상자를 만들고 가운데 정렬 */
+    /* ⭐ 1. 사진이 들어가는 상자를 가로 100%로 쫙 펴고 가운데 정렬! */
     [data-testid="stImage"] {
-        display: flex;
-        justify-content: center;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100% !important;
     }
     
-    /* ⭐ 사진의 최대 크기를 고정! 1장이어도 대문짝만해지지 않음 */
+    /* ⭐ 2. 사진 크기 고정 및 한가운데 쐐기 박기 */
     [data-testid="stImage"] img {
-        max-width: 250px !important; /* 최대 크기를 250px로 제한 (원하면 늘려도 됨) */
+        max-width: 250px !important; /* 원하는 최대 크기 (원하면 늘려도 됨) */
         aspect-ratio: 1 / 1;  /* 1:1 정사각형 틀 유지 */
-        object-fit: contain;  /* 💖 cover -> contain 으로 변경! 절대 안 잘림 */
-        border-radius: 12px;  /* 모서리를 둥글게 처리 */
-        background-color: transparent; /* 빈 공간은 투명하게 */
+        object-fit: contain;  /* 잘림 방지 */
+        border-radius: 12px;  /* 모서리 둥글게 */
+        margin: 0 auto !important; /* 💖 무조건 정중앙으로 밀어넣기 */
     }
     </style>
     """,
