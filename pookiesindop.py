@@ -1,119 +1,114 @@
-import base64
-import os
-import streamlit as st
-import pandas as pd
-
-# Streamlit 상단 헤더, 메뉴 숨기기 및 사진 비율 고정 CSS
-st.markdown(
-    """
-    <style>
-    #MainMenu {visibility: hidden;}
-    footer {visibility: hidden;}
-    header {visibility: hidden;}
-    [data-testid="stHeader"] {display: none !important;}
-    
-    /* 사진이 잘리지 않게 틀 안에 쏙 넣기 */
-    [data-testid="stImage"] img {
-        aspect-ratio: 1 / 1;
-        object-fit: contain;
-        border-radius: 12px;
-        background-color: transparent;
+    .sticker { display: flex; align-items: center; justify-content: center;
+        width: 76px; height: 76px; border-radius: 21px; background: #ffe5cf;
+        transform: rotate(8deg); box-shadow: 4px 4px 0 #ebc2a9;
+        overflow: hidden; font: 56px/1 Georgia, serif; color: #9a4534;
+        animation: float-sticker 3.6s ease-in-out infinite; }
+    .sticker img { width: 100%; height: 100%; object-fit: contain; }
+    @keyframes float-sticker { 50% { transform: translateY(-5px) rotate(-5deg); } }
+    .footerline { border-top: 1px solid #d8ded9; padding-top: 17px;
+        margin-top: 33px; display: flex; justify-content: space-between;
+        gap: 12px; flex-wrap: wrap; font-size: 11px; color: #64747a; }
+    @media (max-width: 640px) {
+        [data-testid="stAppViewContainer"] { background: #f7f6f0 !important; }
+        .block-container { margin: 0 !important; padding: 20px 19px 38px !important;
+            width: 100%; min-height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+        .hero { padding: 43px 0 13px; }
+        .sticker { width: 58px; height: 58px; font-size: 43px; }
+        [data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; }
+        [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+            flex: 1 1 100% !important; width: 100% !important; min-width: 0 !important;
+        }
     }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after {
+        animation-duration: .01ms !important; transition-duration: .01ms !important; } }
     </style>
-    """,
+    """).replace("__WALLPAPER__", wallpaper_css),
     unsafe_allow_html=True,
 )
 
-IMAGE_DIR = "images"
-CHIIKAWA_PATH = os.path.join(IMAGE_DIR, "chiikawa.png")
+mascot = IMAGE_DIR / "mascot.gif"
+sticker = (
+    f'<img src="{as_data_uri(mascot)}" alt="움직이는 철학과 스티커">'
+    if mascot.is_file() else "?"
+)
+st.markdown(
+    dedent(f"""
+    <div class="masthead"><span class="brand">PNU · PHILOSOPHY</span>
+    <span class="edition">비공식 철학과 인물 아카이브</span></div>
+    <div class="hero"><span class="eyebrow">WHO ARE YOU, REALLY?</span>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+    <h1>너는 누구인가<span class="asterisk">✳</span></h1>
+    <div class="sticker">{sticker}</div></div>
+    <p>소크라테스도 답을 못 했을 질문.<br>이름을 적으면 철학과가 대신 답해드립니다.</p></div>
+    <div class="small-label">01 / 이름을 입력하세요</div>
+    """),
+    unsafe_allow_html=True,
+)
 
-# 구글 시트 데이터 불러오기
-SHEET_ID = "1pJjFiQIXqgd0Kldhuk1fN29Mhr9W_DN2GV22sk8d-JI" 
-SHEET_URL = f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/export?format=csv"
+input_name = st.text_input(
+    "이름", placeholder="예: 제효령", label_visibility="collapsed", key="search_name"
+)
+st.button(
+    "🎲 오늘의 존재자 뽑기", on_click=pick_random_name,
+    args=(names,), disabled=not names, use_container_width=True,
+)
+st.markdown(
+    '<div class="microcopy">동명이인이 있다면 먼저 등록된 문장이 나타나요. '
+    '이름은 정확히 입력하되 앞뒤 공백은 괜찮습니다.</div>',
+    unsafe_allow_html=True,
+)
 
-@st.cache_data(ttl=10)
-def load_data():
-    return pd.read_csv(SHEET_URL)
-
-try:
-    df = load_data()
-except Exception as e:
-    st.error("데이터베이스(구글 시트)를 불러오지 못했습니다.")
-    st.stop()
-
-# 배경화면(base64) 설정
-def get_base64_image(image_path):
-    with open(image_path, "rb") as f:
-        return base64.b64encode(f.read()).decode()
-
-if os.path.exists(CHIIKAWA_PATH):
-    img_base64 = get_base64_image(CHIIKAWA_PATH)
+query = normalized_name(input_name)
+if query:
+    match = df[df["lookup_name"] == query]
+    if match.empty:
+        st.markdown(
+            '<div class="empty"><strong>검색 결과 0건.</strong><br>'
+            '하지만 데이터베이스에 없다고 해서 존재하지 않는 건 아니죠. '
+            '이름의 철자와 띄어쓰기를 다시 확인해보세요. 🧐</div>',
+            unsafe_allow_html=True,
+        )
+    else:
+        row = match.iloc[0]
+        name = html.escape(row["name"].strip())
+        description = html.escape(row["text"].strip() or "아직 기록되지 않은 사유입니다.")
+        st.markdown(
+            f'<div class="result"><div class="result-label">EXISTENCE CONFIRMED · 존재 확인 완료</div>'
+            f'<h2>{name}</h2><p>{description}</p>'
+            '<div class="result-note">※ 본 내용은 학문적 판정이 아닌 철학과의 애정 어린 기록입니다.</div></div>',
+            unsafe_allow_html=True,
+        )
+        images = [valid_image_source(part) for part in row["image"].split(",")]
+        images = [source for source in images if source]
+        if images:
+            st.markdown('<div class="gallery-label">02 / 발견된 장면</div>', unsafe_allow_html=True)
+            # 한 장은 중앙, 여러 장은 두 칸씩. 모바일에서는 CSS로 한 칸씩 쌓입니다.
+            if len(images) == 1:
+                st.image(images[0], use_container_width=True)
+            else:
+                for start in range(0, len(images), 2):
+                    pair = images[start:start + 2]
+                    if len(pair) == 1:
+                        st.image(pair[0], use_container_width=True)
+                    else:
+                        cols = st.columns(2, gap="small")
+                        for col, source in zip(cols, pair):
+                            with col:
+                                st.image(source, use_container_width=True)
+        else:
+            st.markdown(
+                '<div class="microcopy">📷 사진은 아직 없어요. 이 사람의 본질은 문장으로만 남아 있습니다.</div>',
+                unsafe_allow_html=True,
+            )
+else:
     st.markdown(
-        f"""
-        <style>
-        [data-testid="stAppViewContainer"] {{
-            background-image: url("data:image/png;base64,{img_base64}");
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-        }}
-        [data-testid="stHeader"] {{
-            background-color: rgba(0, 0, 0, 0);
-        }}
-        .block-container {{
-            background-color: rgba(255, 255, 255, 0.90);
-            padding: 2.5rem;
-            border-radius: 18px;
-            margin-top: 2rem;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-        }}
-        </style>
-        """,
+        '<div class="empty">✳ <strong>철학은 질문에서 시작합니다.</strong><br>'
+        '이름 하나를 적어보세요. 오늘의 작은 답을 건네드릴게요.</div>',
         unsafe_allow_html=True,
     )
 
-st.title("당신의 이름은 무엇입니까!?")
-
-# 검색 및 출력 로직
-input_name = st.text_input("▼여기에 입력하세요").strip()
-
-if input_name:
-    matched_row = df[df['name'] == input_name]
-
-    if not matched_row.empty:
-        # 설명 출력
-        description = matched_row['text'].values[0]
-        st.info(description)
-
-        # 이미지 출력
-        img_val = matched_row['image'].values[0]
-        
-        if pd.notna(img_val):
-            img_list = [img.strip() for img in str(img_val).split(",")]
-            
-            # ⭐ [핵심] 사진 개수에 따라 배치를 완전히 다르게 설정!
-            if len(img_list) == 1:
-                # 사진이 1장일 때는 양옆에 여백(기둥)을 1 비율로, 가운데를 1.5 비율로 세워서 중앙 고정!
-                col1, col2, col3 = st.columns([1, 1.5, 1])
-                with col2:
-                    img_str = img_list[0]
-                    if img_str.startswith("http"):
-                        st.image(img_str, use_container_width=True)
-                    else:
-                        img_path = os.path.join(IMAGE_DIR, img_str)
-                        if os.path.exists(img_path):
-                            st.image(img_path, use_container_width=True)
-            else:
-                # 사진이 2장 이상일 때는 개수만큼 등분합니다.
-                cols = st.columns(len(img_list))
-                for i, img_str in enumerate(img_list):
-                    with cols[i]:
-                        if img_str.startswith("http"):
-                            st.image(img_str, use_container_width=True)
-                        else:
-                            img_path = os.path.join(IMAGE_DIR, img_str)
-                            if os.path.exists(img_path):
-                                st.image(img_path, use_container_width=True)
-    else:
-        st.info("모르는 사람입니당")
+st.markdown(
+    f'<div class="footerline"><span>부산대학교 철학과 · unofficial archive</span>'
+    f'<span>{len(df)}명의 존재자 기록 중 · 확실성은 보장하지 않음</span></div>',
+    unsafe_allow_html=True,
+)
