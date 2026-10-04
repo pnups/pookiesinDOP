@@ -82,7 +82,7 @@ st.markdown(
         margin: 64px auto 40px;
         padding: 36px 38px 40px !important;
         border-radius: 18px;
-        background: rgba(255, 255, 255, .88);
+        background: rgba(255, 255, 255, .72);
         box-shadow: 0 12px 36px rgba(24, 32, 37, .16);
     }
     .site-name { color: #3d5554; font-size: 13px; font-weight: 600; }
