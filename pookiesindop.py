@@ -115,5 +115,5 @@ if input_name:
                         else:
                             st.warning("사진 없음")
     else:
-          st.info("모르는 사람입니당")
+        st.info("모르는 사람입니당")
   
