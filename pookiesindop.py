@@ -139,8 +139,7 @@ st.markdown(
 )
 
 st.markdown(
-    '<div class="site-name">부산대학교 철학과의</div>'
-    '<div class="page-title">귀여운 사람들</div>',
+    '<div class="site-name">철학과 칭구들</div>',
     unsafe_allow_html=True,
 )
 
