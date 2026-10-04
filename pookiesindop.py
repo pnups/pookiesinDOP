@@ -139,7 +139,7 @@ st.markdown(
 )
 
 st.markdown(
-    '<div class="site-name">철학과 칭구들</div>',
+    '<div class="page-title">철학과 칭구들</div>',
     unsafe_allow_html=True,
 )
 
