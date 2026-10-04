@@ -123,8 +123,6 @@ if name:
 
     if person_img_path and os.path.exists(person_img_path):
       st.image(person_img_path, use_container_width=True)
-    elif os.path.exists(CHIIKAWA_PATH):
-      st.image(CHIIKAWA_PATH, use_container_width=True)
   else:
     st.info("모르는 사람입니당")
     if os.path.exists(CHIIKAWA_PATH):
