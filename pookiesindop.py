@@ -151,11 +151,9 @@ if input_name:
     if matched.empty:
         st.markdown('<div class="no-result">아직 없음 ㅠㅠ</div>', unsafe_allow_html=True)
     else:
-        row = matched.iloc[0]
-        name = html.escape(row["name"].strip())
         description = html.escape(row["text"].strip())
         st.markdown(
-            f'<div class="result"><h2>{name}</h2><p>{description}</p></div>',
+            f'<div class="result"><p>{description}</p></div>',
             unsafe_allow_html=True,
         )
         images = [image_source(item) for item in row["image"].split(",")]
