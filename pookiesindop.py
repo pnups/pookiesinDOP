@@ -12,14 +12,6 @@ st.markdown(
     footer {visibility: hidden;}
     header {visibility: hidden;}
     [data-testid="stHeader"] {display: none !important;}
-    [data-testid="stToolbar"] {display: none !important;}
-    [data-testid="stDecoration"] {display: none !important;}
-    [data-testid="stStatusWidget"] {display: none !important;}
-    [data-testid="stAppViewerToolbar"] {display: none !important;}
-    
-    /* 깃허브 프로필 및 관련 앵커 링크 강제 숨김 */
-    a[href*="github.com"] {display: none !important;}
-    button[title*="GitHub"] {display: none !important;}
     </style>
     """,
     unsafe_allow_html=True,
@@ -27,6 +19,20 @@ st.markdown(
 IMAGE_DIR = "images"
 CHIIKAWA_PATH = os.path.join(IMAGE_DIR, "chiikawa.png")
 
+# 구글 시트 데이터 불러오기 (실시간 반영)
+SHEET_ID = "pookiesindop" 
+SHEET_URL = f"https://docs.google.com/spreadsheets/d/1pJjFiQIXqgd0Kldhuk1fN29Mhr9W_DN2GV22sk8d-JI/edit?usp=sharing"
+
+# 10초마다 구글 시트 변경사항을 새로고침하여 반영합니다.
+@st.cache_data(ttl=10)
+def load_data():
+    return pd.read_csv(SHEET_URL)
+
+try:
+    df = load_data()
+except Exception as e:
+    st.error("데이터베이스(구글 시트)를 불러오지 못했습니다. 시트 주소와 공유 설정(링크가 있는 모든 사용자)을 확인해주세요.")
+    st.stop()
 
 # 1. chiikawa.png를 배경화면(base64)으로 설정
 def get_base64_image(image_path):
@@ -65,87 +71,34 @@ if os.path.exists(CHIIKAWA_PATH):
 
 st.title("당신의 이름은!?")
 
-# 2. 이름별 텍스트 및 개별 사진 매칭 (images 폴더 내 파일명)
-profiles = {
-    "제효령": {
-        "text": (
-            "당신은 천탁을 좋아하는 사람입니다. 구구향에서 꼭 유육돤 덮밥을"
-            " 시켜보셔요. 술이 술술 넘어갑니다"
-        ),
-        "image": "person_jehyoryeong.jpg",
-    },
-    "윤지원": {
-        "text": "롱샷 그만 보고 이제 공부하세요",
-        "image": "윤지원.jpg",
-    },
-    "조성우": {
-        "text": "서영이 남편이자 gpt와 가장 많은 대화를 한 철학도",
-        "image": "조성우.png",
-    },
-    "권순엽": {
-        "text": (
-            "노동을 통한 자아실현이 안 되는 곳에서도 자아실현을 하는 것이"
-            " 인간승리"
-        ),
-        "image": "권순엽.jpg",
-    },
-    "이정원": {
-        "text": "배드민턴은 즐거워~~ 윤리학은 ~즐거워~~",
-        "image": "이정원.png",
-    },
-    "김은혜": {
-        "text": "KB의 역사는 기므네 이전과 이후로 나뉜다.",
-        "image": "김은혜.jpg",
-    },
-    "권준원": {
-        "text": "공소청장 중수청장 동시에 맡자",
-        "image": "권준원.png",
-    },
-    "김세현": {
-        "text": "세비나스, 재림 레비나스!",
-        "image": "김세현.jpg",
-    },
-    "최민우": {
-        "text": "즐거운 군 생활~",
-        "image": "최민우.png",
-    },
-    "한리린": {
-        "text": "그저 자랑스럽다. 전문직을 하는게 어떤지...?",
-        "image": "한리린.jpg",
-    },
-    "이은우": {
-        "text": "은우 이번에 옷 가방 신발 아예 새로 샀던데, 아주 잘 샀음!!",
-        "image": "이은우.png",
-    },
-    "김태영": {
-        "text": "사랑니는 잘 발치되었는지..?",
-        "image": "김태영.jpg",
-    },
-    "유승현": {
-        "text": (
-            "가방에 붙인 은혼 뱃지 효령이가 자기 나노바나나 인형이랑 바꾸고"
-            " 싶어하던데, 어떠실까요!!?"
-        ),
-        "image": "유승현.png",
-    },
-}
+# 2. 검색 및 출력 로직
+input_name = st.text_input("당신의 이름은?").strip()
 
-name = st.text_input("당신의 이름은?").strip()
+if input_name:
+    # 데이터프레임에서 'name' 컬럼이 입력한 이름과 일치하는 행 찾기
+    matched_row = df[df['name'] == input_name]
 
-if name:
-  if name in profiles:
-    # 텍스트 설명 출력
-    st.info(profiles[name]["text"])
+    if not matched_row.empty:
+        # 'text' 컬럼의 설명 출력
+        description = matched_row['text'].values[0]
+        st.info(description)
 
-    # 개별 사진 출력 (없거나 아직 안 올린 사진이면 치이카와 띄우기)
-    img_file = profiles[name].get("image")
-    person_img_path = (
-        os.path.join(IMAGE_DIR, img_file) if img_file else None
-    )
-
-    if person_img_path and os.path.exists(person_img_path):
-      st.image(person_img_path, use_container_width=True)
-  else:
-    st.info("모르는 사람입니당")
+        # 'image' 컬럼의 이미지 경로/주소 가져오기
+        img_val = matched_row['image'].values[0]
+        
+        if pd.notna(img_val): # 이미지가 시트에 등록되어 있다면
+            img_str = str(img_val).strip()
+            # 웹 이미지 링크(http)를 직접 넣은 경우
+            if img_str.startswith("http"):
+                st.image(img_str, use_container_width=True)
+            # 깃허브 images 폴더 안의 파일명(예: 제효령.png)인 경우
+            else:
+                img_path = os.path.join("images", img_str)
+                if os.path.exists(img_path):
+                    st.image(img_path, use_container_width=True)
+                else:
+                    st.warning("사진 파일을 찾을 수 없습니다.")
+    else:
+        st.info("모르는 사람입니당")
     if os.path.exists(CHIIKAWA_PATH):
       st.image(CHIIKAWA_PATH, use_container_width=True)
