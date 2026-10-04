@@ -1,6 +1,8 @@
-from IPython.display import clear_output
+import streamlit as st
 
-# 이름별 딕셔너리 데이터
+st.title("이름 검색 프로그램")
+
+# 이름별 딕셔너리 데이터 (작성하신 내용 그대로)
 responses = {
     "제효령": (
         "당신은 천탁을 좋아하는 사람입니다. 구구향에서 꼭 유육돤 덮밥을"
@@ -20,26 +22,17 @@ responses = {
     "한리린": "그저 자랑스럽다. 전문직을 하는게 어떤지...?",
     "이은우": "은우 이번에 옷 가방 신발 아예 새로 샀던데, 아주 잘 샀음!!",
     "김태영": "사랑니는 잘 발치되었는지..?",
-    "유승현": "가방에 붙인 은혼 뱃지 효령이가 자기 나노바나나 인형이랑 바꾸고 싶어하던데, 어떠실까요!!?"
-
+    "유승현": (
+        "가방에 붙인 은혼 뱃지 효령이가 자기 나노바나나 인형이랑 바꾸고"
+        " 싶어하던데, 어떠실까요!!?"
+    ),
 }
 
-# 계속 반복 실행 (이전 결과 자동 삭제)
-while True:
-    name = input("당신의 이름은? (종료하려면 '종료' 입력): ").strip()
+# input() 대신 웹 입력창 사용
+name = st.text_input("당신의 이름은?").strip()
 
-    # 입력받는 즉시 이전 결과 화면 삭제
-    clear_output()
-
-    if name == "종료":
-        print("프로그램을 종료합니다.")
-        break
-
-    if not name:
-        print("이름을 입력해주세요!\n")
-        continue
-
-    # 결과 출력
+# 이름을 입력하면 이전 결과를 자동으로 지우고 새로 출력해 줍니다. (clear_output 대체)
+if name:
     result = responses.get(name, "모르는 사람입니당")
-    print(f"입력한 이름: {name}")
-    print(f"결과: {result}\n")
+    st.write(f"**입력한 이름:** {name}")
+    st.info(f"**결과:** {result}")
