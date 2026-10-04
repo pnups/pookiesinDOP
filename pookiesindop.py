@@ -149,7 +149,7 @@ input_name = st.text_input("이름", placeholder="이름을 입력하세요").st
 if input_name:
     matched = df[df["_name"] == normalize_name(input_name)]
     if matched.empty:
-        st.markdown('<div class="no-result">등록된 이름이 없습니다.</div>', unsafe_allow_html=True)
+        st.markdown('<div class="no-result">아직 없음 ㅠㅠ</div>', unsafe_allow_html=True)
     else:
         row = matched.iloc[0]
         name = html.escape(row["name"].strip())
