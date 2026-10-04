@@ -14,11 +14,16 @@ st.markdown(
     [data-testid="stHeader"] {display: none !important;}
     [data-testid="stToolbar"] {display: none !important;}
     [data-testid="stDecoration"] {display: none !important;}
+    [data-testid="stStatusWidget"] {display: none !important;}
+    [data-testid="stAppViewerToolbar"] {display: none !important;}
+    
+    /* 깃허브 프로필 및 관련 앵커 링크 강제 숨김 */
+    a[href*="github.com"] {display: none !important;}
+    button[title*="GitHub"] {display: none !important;}
     </style>
     """,
     unsafe_allow_html=True,
 )
-
 IMAGE_DIR = "images"
 CHIIKAWA_PATH = os.path.join(IMAGE_DIR, "chiikawa.png")
 
