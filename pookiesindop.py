@@ -1,5 +1,20 @@
 import streamlit as st
 
+# 전체 배경화면 설정 (치이카와 원본 깃허브 이미지 링크 활용)
+st.markdown(
+    """
+    <style>
+    .stApp {
+        background-image: url("https://raw.githubusercontent.com/pnups/pookiesinDOP/main/images/chiikawa.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
 st.title("당신의 이름은!?")
 
 # 이름별 딕셔너리 데이터
