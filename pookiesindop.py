@@ -80,10 +80,10 @@ if os.path.exists(CHIIKAWA_PATH):
       unsafe_allow_html=True,
   )
 
-st.title("당신의 이름은!?")
+st.title("당신의 이름은 무엇입니까!?")
 
 # 2. 검색 및 출력 로직
-input_name = st.text_input("당신의 이름은?").strip()
+input_name = st.text_input("▼여기에 입력하세요").strip()
 
 if input_name:
     matched_row = df[df['name'] == input_name]
