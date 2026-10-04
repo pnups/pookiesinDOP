@@ -1,8 +1,7 @@
 import base64
 import os
 import streamlit as st
-
-import streamlit as st
+import pandas as pd
 
 # Streamlit 상단 헤더, 메뉴, 깃허브 연동 툴바 및 푸터 전체 숨기기
 st.markdown(
