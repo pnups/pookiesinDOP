@@ -107,8 +107,7 @@ st.markdown(
         border-color: #315e60 !important;
         box-shadow: 0 0 0 3px rgba(49, 94, 96, .16) !important;
     }
-    .result { border-top: 1px solid #cbd5d1; margin-top: 26px; padding-top: 24px; }
-    .result h2 { color: #222c2d !important; font-size: 25px; margin: 0 0 10px; }
+    .result { margin-top: 24px; }
     .result p { color: #293538; font-size: 17px; line-height: 1.75;
         margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
     .no-result { color: #405153; font-size: 15px; margin-top: 23px; }
@@ -151,6 +150,7 @@ if input_name:
     if matched.empty:
         st.markdown('<div class="no-result">아직 없음 ㅠㅠ</div>', unsafe_allow_html=True)
     else:
+        row = matched.iloc[0]
         description = html.escape(row["text"].strip())
         st.markdown(
             f'<div class="result"><p>{description}</p></div>',
