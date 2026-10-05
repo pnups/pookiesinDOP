@@ -64,18 +64,23 @@ def get_base64_of_bin_file(bin_file):
         data = f.read()
     return base64.b64encode(data).decode()
 
-# 이미지 파일을 Base64 텍스트로 변환
-img_base64 = get_base64_of_bin_file("bggifs/BCG_223.bmp")
+# BMP 배경 이미지
+background_path = Path(__file__).resolve().parent / "bggifs" / "BCG_223.bmp"
 
-background = f"""
-<style>
-.stApp {{
-    background-image: url("data:image/bmp;base64,{img_base64}") !important;
-    background-repeat: repeat !important;
-    background-size: auto !important;
-}}
-</style>
-"""
+if background_path.is_file():
+    img_base64 = base64.b64encode(background_path.read_bytes()).decode("ascii")
+    background = f"""
+    <style>
+    .stApp {{
+        background-image: url("data:image/bmp;base64,{img_base64}") !important;
+        background-repeat: repeat !important;
+        background-size: auto !important;
+    }}
+    </style>
+    """
+    st.markdown(background, unsafe_allow_html=True)
+else:
+    st.warning(f"배경 이미지를 찾을 수 없습니다: {background_path}")
 
 # 1. 페이지 제목 렌더링
 st.markdown('<div class="page-title">철학과 칭구들</div>', unsafe_allow_html=True)
