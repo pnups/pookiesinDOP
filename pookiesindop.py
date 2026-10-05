@@ -60,7 +60,7 @@ df = df.copy()
 df["_name"] = df["name"].map(normalize_name)
 
 
-    background = """
+background = """
     background-color: #00ff00 !important;
     background-image: 
         linear-gradient(transparent 90%, rgba(0, 100, 0, 0.5) 90%),
