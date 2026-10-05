@@ -9,7 +9,7 @@ from urllib.parse import urlparse
 
 import pandas as pd
 import streamlit as st
-
+import streamlit.components.v1 as components
 
 # ⭐ 카카오톡 공유 제목 / 웹 브라우저 탭 이름 변경 (무조건 최상단에 작성!)
 st.set_page_config(
@@ -151,21 +151,54 @@ st.markdown(
 # 1. 페이지 제목 렌더링
 st.markdown('<div class="page-title">철학과 칭구들</div>', unsafe_allow_html=True)
 
-# 2. BGM 재생 여부를 묻는 토글 스위치 (알림창 역할 대신)
-play_bgm = st.toggle("🎵bgm을 들어보셔요🎵", value=False)
-
-# 3. 토글이 켜져 있을 때만 오디오 태그를 화면에 삽입 (controls 속성을 빼서 플레이어는 숨김)
-if play_bgm:
-    audio_path = Path(__file__).resolve().parent / "bgm_trialforest.mp3"
-    if audio_path.is_file():
-        audio_base64 = base64.b64encode(audio_path.read_bytes()).decode("ascii")
-        audio_html = f'''
-        <audio autoplay loop>
+# 2. 브라우저 자체적으로 즉시 작동하는 BGM 스위치 (모바일 크롬 정책 우회용)
+audio_path = Path(__file__).resolve().parent / "bgm_trialforest.mp3"
+if audio_path.is_file():
+    audio_base64 = base64.b64encode(audio_path.read_bytes()).decode("ascii")
+    
+    # HTML, CSS, JS를 이용해 직접 만든 체크박스 스위치
+    custom_player_html = f"""
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <style>
+            body {{ margin: 0; padding: 0; background: transparent; font-family: sans-serif; }}
+            .toggle-container {{ 
+                display: flex; align-items: center; 
+                font-size: 16px; font-weight: 600; color: #292d30; cursor: pointer; 
+            }}
+            input[type="checkbox"] {{ 
+                width: 18px; height: 18px; margin-right: 8px; cursor: pointer; 
+            }}
+        </style>
+    </head>
+    <body>
+        <audio id="bgm" loop>
             <source src="data:audio/mpeg;base64,{audio_base64}" type="audio/mpeg">
         </audio>
-        '''
-        st.markdown(audio_html, unsafe_allow_html=True)
+        <label class="toggle-container">
+            <input type="checkbox" id="bgm-toggle">
+            🎵 bgm을 들어보셔요🎵
+        </label>
 
+        <script>
+            const audio = document.getElementById('bgm');
+            const toggle = document.getElementById('bgm-toggle');
+            
+            toggle.addEventListener('change', function() {{
+                if(this.checked) {{
+                    audio.play(); // 터치 즉시 재생
+                }} else {{
+                    audio.pause(); // 끄기
+                }}
+            }});
+        </script>
+    </body>
+    </html>
+    """
+    
+    # iframe 컴포넌트로 삽입하여 파이썬 서버 통신 없이 즉시 JS 실행
+    components.html(custom_player_html, height=45)
 input_name = st.text_input("이름", placeholder="이름을 입력하세요").strip()
 if input_name:
     matched = df[df["_name"] == normalize_name(input_name)]
