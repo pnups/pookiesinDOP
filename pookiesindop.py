@@ -67,13 +67,15 @@ def get_base64_of_bin_file(bin_file):
 # 이미지 파일을 Base64 텍스트로 변환
 img_base64 = get_base64_of_bin_file("bggifs/BCG_223.bmp")
 
-# 기존 코드를 대체할 새로운 background 변수 (f-string 사용)
 background = f"""
+<style>
+.stApp {{
     background-image: url("data:image/bmp;base64,{img_base64}") !important;
     background-repeat: repeat !important;
     background-size: auto !important;
+}}
+</style>
 """
-
 
 # 1. 페이지 제목 렌더링
 st.markdown('<div class="page-title">철학과 칭구들</div>', unsafe_allow_html=True)
