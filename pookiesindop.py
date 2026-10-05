@@ -258,7 +258,7 @@ with st.container(key="center-panel"):
         components.html(custom_player_html, height=45)
 
     # 3. 이름 검색 및 결과
-    input_name = st.text_input("이름", placeholder="이름을 입력하세요").strip()
+    input_name = st.text_input("당신의 아름다운 이름은!?", placeholder="이름을 입력하세요").strip()
     if input_name:
         matched = df[df["_name"] == normalize_name(input_name)]
         if matched.empty:
