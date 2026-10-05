@@ -142,19 +142,23 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# 페이지 제목과 배경음악
-title_html = '<div class="page-title">철학과 칭구들</div>'
-audio_html = ""
+# 1. 페이지 제목 렌더링
+st.markdown('<div class="page-title">철학과 칭구들</div>', unsafe_allow_html=True)
 
-audio_path = Path(__file__).resolve().parent / "bgm_trialforest.mp3"
-if audio_path.is_file():
-    audio_base64 = base64.b64encode(audio_path.read_bytes()).decode("ascii")
-    audio_html = f"""
-    <audio autoplay loop control>
-        <source src="data:audio/mpeg;base64,{audio_base64}" type="audio/mpeg">
-    </audio>
-    """
+# 2. BGM 재생 여부를 묻는 토글 스위치 (알림창 역할 대신)
+play_bgm = st.toggle("🎵 BGM을 재생하시겠습니까?", value=False)
 
+# 3. 토글이 켜져 있을 때만 오디오 태그를 화면에 삽입 (controls 속성을 빼서 플레이어는 숨김)
+if play_bgm:
+    audio_path = Path(__file__).resolve().parent / "bgm_trialforest.mp3"
+    if audio_path.is_file():
+        audio_base64 = base64.b64encode(audio_path.read_bytes()).decode("ascii")
+        audio_html = f'''
+        <audio autoplay loop>
+            <source src="data:audio/mpeg;base64,{audio_base64}" type="audio/mpeg">
+        </audio>
+        '''
+        st.markdown(audio_html, unsafe_allow_html=True)
 st.markdown(title_html + audio_html, unsafe_allow_html=True)
 
 input_name = st.text_input("이름", placeholder="이름을 입력하세요").strip()
