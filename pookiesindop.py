@@ -181,7 +181,7 @@ st.markdown(
     }}
     .result, .no-result {{
         margin-top: 14px; padding: 12px 14px;
-        border: 1px dotted #79568f; background: rgba(255,255,255,.68);
+        border: none; background: rgba(255,255,255,.68);
     }}
     .result p {{ color: #29202e; font-size: 16px; line-height: 1.7;
         margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }}
