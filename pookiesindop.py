@@ -61,10 +61,11 @@ df["_name"] = df["name"].map(normalize_name)
 
 
 background = """
-    background-color: #00ff00 !important;
+    background-color: #00ffff !important;
     background-image: 
-        linear-gradient(transparent 90%, rgba(0, 100, 0, 0.5) 90%),
-        linear-gradient(90deg, transparent 90%, rgba(0, 100, 0, 0.5) 90%) !important;
+        repeating-linear-gradient(45deg, #ff00ff 25%, transparent 25%, transparent 75%, #ff00ff 75%, #ff00ff), 
+        repeating-linear-gradient(45deg, #ff00ff 25%, #00ffff 25%, #00ffff 75%, #ff00ff 75%, #ff00ff) !important;
+    background-position: 0 0, 15px 15px !important;
     background-size: 30px 30px !important;
 """
 
