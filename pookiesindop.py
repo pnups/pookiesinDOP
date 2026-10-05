@@ -59,98 +59,21 @@ if not {"name", "text", "image"}.issubset(df.columns):
 df = df.copy()
 df["_name"] = df["name"].map(normalize_name)
 
+def get_base64_of_bin_file(bin_file):
+    with open(bin_file, 'rb') as f:
+        data = f.read()
+    return base64.b64encode(data).decode()
 
-background = """
-    background-color: #00ffff !important;
-    background-image: 
-        repeating-linear-gradient(45deg, #ff00ff 25%, transparent 25%, transparent 75%, #ff00ff 75%, #ff00ff), 
-        repeating-linear-gradient(45deg, #ff00ff 25%, #00ffff 25%, #00ffff 75%, #ff00ff 75%, #ff00ff) !important;
-    background-position: 0 0, 15px 15px !important;
-    background-size: 30px 30px !important;
+# 이미지 파일을 Base64 텍스트로 변환
+img_base64 = get_base64_of_bin_file("bggifs/BCG_223.bmp")
+
+# 기존 코드를 대체할 새로운 background 변수 (f-string 사용)
+background = f"""
+    background-image: url("data:image/bmp;base64,{img_base64}") !important;
+    background-repeat: repeat !important;
+    background-size: auto !important;
 """
 
-st.markdown(
-    dedent("""
-    <style>
-    :root { color-scheme: light; }
-    html, body, .stApp, [data-testid="stAppViewContainer"] {
-        color: #292d30 !important;
-        background-color: #f4efe8 !important;
-    }
-    [data-testid="stAppViewContainer"] {
-        __BACKGROUND__
-        background-size: cover !important;
-        background-position: center center !important;
-        background-repeat: no-repeat !important;
-        background-attachment: fixed !important;
-    }
-    #MainMenu, footer, header, [data-testid="stHeader"] { display: none !important; }
-    .block-container {
-        max-width: 580px !important;
-        margin: 64px auto 40px;
-        padding: 36px 38px 40px !important;
-        border-radius: 18px;
-        background: rgba(255, 255, 255, .72);
-        box-shadow: 0 12px 36px rgba(24, 32, 37, .16);
-    }
-    .site-name { color: #3d5554; font-size: 13px; font-weight: 600; }
-    .page-title { color: #222c2d; font-size: 31px; font-weight: 750;
-        line-height: 1.3; letter-spacing: -.04em; margin: 6px 0 27px; }
-    [data-testid="stTextInput"] label,
-    [data-testid="stCheckbox"] p,
-    [data-testid="stToggle"] p,
-    [data-testid="stWidgetLabel"] p {
-        color: #292d30 !important;
-        font-weight: 600;
-    }
-    [data-testid="stTextInput"] input {
-        min-height: 49px;
-        color: #202729 !important;
-        -webkit-text-fill-color: #202729 !important;
-        background: #fff !important;
-        border: 1px solid #849797 !important;
-        border-radius: 9px !important;
-        font-size: 16px !important;
-    }
-    [data-testid="stTextInput"] input::placeholder {
-        color: #687675 !important;
-        -webkit-text-fill-color: #687675 !important;
-        opacity: 1;
-    }
-    [data-testid="stTextInput"] input:focus {
-        border-color: #315e60 !important;
-        box-shadow: 0 0 0 3px rgba(49, 94, 96, .16) !important;
-    }
-    .result { margin-top: 24px; }
-    .result p { color: #293538; font-size: 17px; line-height: 1.75;
-        margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-    .no-result { color: #405153; font-size: 15px; margin-top: 23px; }
-    [data-testid="stImage"] { margin: 18px auto 0; max-width: 460px; }
-    [data-testid="stImage"] img {
-        display: block; width: 100%; max-height: 440px;
-        object-fit: contain; border-radius: 9px; background: rgba(255, 255, 255, .25);;
-    }
-    @media (max-width: 640px) {
-        [data-testid="stAppViewContainer"] {
-            background-attachment: scroll !important;
-            background-position: center top !important;
-        }
-        .block-container {
-            width: calc(100% - 28px);
-            margin: 14px auto 30px;
-            padding: 25px 22px 30px !important;
-            border-radius: 15px;
-        }
-        .page-title { font-size: 27px; }
-        [data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; }
-        [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
-            flex: 1 1 100% !important; width: 100% !important; min-width: 0 !important;
-        }
-    }
-    </style>
-    """).replace("__BACKGROUND__", background),
-    unsafe_allow_html=True,
-)
 
 # 1. 페이지 제목 렌더링
 st.markdown('<div class="page-title">철학과 칭구들</div>', unsafe_allow_html=True)
