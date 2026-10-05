@@ -150,7 +150,7 @@ audio_path = Path(__file__).resolve().parent / "bgm_trialforest.mp3"
 if audio_path.is_file():
     audio_base64 = base64.b64encode(audio_path.read_bytes()).decode("ascii")
     audio_html = f"""
-    <audio autoplay loop controls>
+    <audio autoplay loop>
         <source src="data:audio/mpeg;base64,{audio_base64}" type="audio/mpeg">
     </audio>
     """
