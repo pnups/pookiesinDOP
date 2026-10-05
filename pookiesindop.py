@@ -150,11 +150,11 @@ st.markdown(
     }}
 
     [class*="st-key-center-panel"] {{
-        position: fixed !important; left: 50% !important; top: 16px !important;
+        position: fixed !important; left: 50% !important; top: 82px !important;
         transform: translateX(-50%) !important;
         z-index: 20 !important;
         width: min(560px, calc(100vw - 28px)) !important;
-        max-height: 88vh; overflow-y: auto;
+        max-height: calc(100vh - 102px); overflow-y: auto;
         padding: 24px 28px 26px !important;
         border: 2px ridge #f8dcff; border-radius: 8px;
         background: rgba(255, 248, 255, .62) !important;
@@ -193,8 +193,9 @@ st.markdown(
     @media (max-width: 640px) {{
         #gif-collage .gif-slot:nth-child(n+16) {{ display: none; }}
         [class*="st-key-center-panel"] {{
+            top: 66px !important;
             width: calc(100vw - 24px) !important;
-            max-height: 84vh; padding: 18px 16px 20px !important;
+            max-height: calc(100vh - 82px); padding: 18px 16px 20px !important;
         }}
     }}
     @media (prefers-color-scheme: dark) {{
@@ -283,7 +284,7 @@ with st.container(key="center-panel"):
 drag_script = """
 <script>
 (() => {
-  const key = "pnu-philosophy-search-panel-position";
+  const key = "pnu-philosophy-search-panel-position-v2";
   const selector = '[class*="st-key-center-panel"]';
   const attachDrag = () => {
     const panel = document.querySelector(selector);
