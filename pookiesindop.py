@@ -159,7 +159,6 @@ if play_bgm:
         </audio>
         '''
         st.markdown(audio_html, unsafe_allow_html=True)
-st.markdown(title_html + audio_html, unsafe_allow_html=True)
 
 input_name = st.text_input("이름", placeholder="이름을 입력하세요").strip()
 if input_name:
