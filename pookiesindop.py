@@ -1,12 +1,9 @@
-"""부산대학교 철학과 이름 검색 페이지."""
-
 import base64
 import html
 import random
 import unicodedata
 from pathlib import Path
 from urllib.parse import urlparse
-
 import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
@@ -52,23 +49,12 @@ def image_source(value):
         return str(path)
     return None
 
-
 def get_base64_of_bin_file(bin_file):
     return base64.b64encode(Path(bin_file).read_bytes()).decode("ascii")
 
-
 def build_gif_layer():
     """GIF를 전체 화면에 고정된 무작위 느낌의 콜라주로 배치합니다."""
-    gif_paths = sorted(
-        {path for folder in GIF_DIRS if folder.is_dir() for path in folder.glob("*.gif")},
-        key=lambda path: str(path).lower(),
-    )
-    # 실행할 때마다 위치가 바뀌지 않도록 랜덤 시드를 고정합니다.
-    random.Random(20261005).shuffle(gif_paths)
-    position_rng = random.Random(20051005)
-
-    image_tags = []
-    total_size = 0
+    # ... (앞부분 동일) ...
     for gif_path in gif_paths:
         if len(image_tags) >= MAX_GIFS:
             break
@@ -82,8 +68,15 @@ def build_gif_layer():
         opacity = position_rng.uniform(0.76, 1.0)
         horizontal = position_rng.choice(("flex-start", "center", "flex-end"))
         vertical = position_rng.choice(("flex-start", "center", "flex-end"))
+        
+        # ⭐ 추가된 부분: 각 GIF마다 애니메이션 속도와 시작 시간을 다르게(랜덤) 설정
+        anim_dur = position_rng.uniform(3.0, 7.0)
+        anim_del = position_rng.uniform(0.0, 5.0)
+
+        # ⭐ 수정된 부분: div 태그 style에 animation 속성 주입
         image_tags.append(
-            f'<div class="gif-slot" style="justify-content:{horizontal};align-items:{vertical}">'
+            f'<div class="gif-slot" style="justify-content:{horizontal};align-items:{vertical};'
+            f'animation: floatY2K {anim_dur:.2f}s infinite ease-in-out {anim_del:.2f}s;">'
             f'<img src="data:image/gif;base64,{encoded}" alt="" '
             f'style="width:{width}%;transform:rotate({rotation}deg);opacity:{opacity:.2f}">'
             '</div>'
@@ -93,8 +86,6 @@ def build_gif_layer():
     if not image_tags:
         return ""
     return '<div id="gif-collage" aria-hidden="true">' + "".join(image_tags) + "</div>"
-
-
 try:
     df = load_data()
 except Exception:
@@ -121,6 +112,14 @@ if background_path.is_file():
 st.markdown(
     f"""
     <style>
+    /* ⭐ 추가된 부분: 둥둥 떠다니는 애니메이션 움직임 정의 */
+    @keyframes floatY2K {
+        0% { transform: translate(0px, 0px); }
+        33% { transform: translate(12px, -15px); }
+        66% { transform: translate(-10px, 12px); }
+        100% { transform: translate(0px, 0px); }
+    }
+
     .stApp {{
         {background_rule}
         background-repeat: repeat !important;
@@ -132,23 +131,16 @@ st.markdown(
     [data-testid="stMain"] {{ position: relative; z-index: 1; }}
 
     #gif-collage {{
-        position: fixed; inset: 0; overflow: hidden; z-index: 1;
+        position: fixed; 
+        /* ⭐ 수정된 부분: inset: 0; 대신 top에 60px을 주어 상단 배너를 피함 */
+        top: 60px; left: 0; right: 0; bottom: 0; 
+        overflow: hidden; z-index: 1;
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(clamp(104px, 13vw, 190px), 1fr));
         grid-auto-rows: 18vh;
         align-content: space-evenly;
         pointer-events: none;
     }}
-    #gif-collage .gif-slot {{
-        display: flex; min-width: 0; min-height: 0;
-        overflow: hidden; padding: 3px;
-    }}
-    #gif-collage img {{
-        display: block; height: auto; max-width: 68%; max-height: 68%;
-        object-fit: contain; flex: 0 1 auto;
-        filter: drop-shadow(2px 3px 0 rgba(20, 12, 39, .45));
-    }}
-
     [class*="st-key-center-panel"] {{
         position: fixed !important; left: 50% !important; top: 82px !important;
         transform: translateX(-50%) !important;
