@@ -21,7 +21,7 @@ SHEET_URL = f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/export?format=cs
 
 # GIF를 gifs/, bggifs/, 또는 images/ 폴더에 넣으면 콜라주에 포함됩니다.
 GIF_DIRS = (ROOT_DIR / "gifs", ROOT_DIR / "bggifs", IMAGE_DIR)
-MAX_GIFS = 28
+MAX_GIFS = 32
 MAX_GIF_BYTES = 1_500_000
 MAX_TOTAL_GIF_BYTES = 8_000_000
 
