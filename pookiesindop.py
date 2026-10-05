@@ -92,7 +92,13 @@ st.markdown(
     .site-name { color: #3d5554; font-size: 13px; font-weight: 600; }
     .page-title { color: #222c2d; font-size: 31px; font-weight: 750;
         line-height: 1.3; letter-spacing: -.04em; margin: 6px 0 27px; }
-    [data-testid="stTextInput"] label { color: #292d30 !important; font-weight: 600; }
+    [data-testid="stTextInput"] label,
+    [data-testid="stCheckbox"] p,
+    [data-testid="stToggle"] p,
+    [data-testid="stWidgetLabel"] p {
+        color: #292d30 !important;
+        font-weight: 600;
+    }
     [data-testid="stTextInput"] input {
         min-height: 49px;
         color: #202729 !important;
