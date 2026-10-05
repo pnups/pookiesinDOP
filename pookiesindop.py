@@ -54,7 +54,19 @@ def get_base64_of_bin_file(bin_file):
 
 def build_gif_layer():
     """GIF를 전체 화면에 고정된 무작위 느낌의 콜라주로 배치합니다."""
-    # ... (앞부분 동일) ...
+    # 1. 누락되었던 앞부분 (GIF 파일 경로 수집 및 랜덤 시드 설정)
+    gif_paths = sorted(
+        {path for folder in GIF_DIRS if folder.is_dir() for path in folder.glob("*.gif")},
+        key=lambda path: str(path).lower(),
+    )
+    # 실행할 때마다 위치가 바뀌지 않도록 랜덤 시드를 고정합니다.
+    random.Random(20261005).shuffle(gif_paths)
+    position_rng = random.Random(20051005)
+
+    image_tags = []
+    total_size = 0
+    
+    # 2. 둥둥 떠다니는 애니메이션이 적용된 GIF 배치 부분
     for gif_path in gif_paths:
         if len(image_tags) >= MAX_GIFS:
             break
@@ -69,11 +81,10 @@ def build_gif_layer():
         horizontal = position_rng.choice(("flex-start", "center", "flex-end"))
         vertical = position_rng.choice(("flex-start", "center", "flex-end"))
         
-        # ⭐ 추가된 부분: 각 GIF마다 애니메이션 속도와 시작 시간을 다르게(랜덤) 설정
+        # 애니메이션 속도와 시작 시간을 다르게(랜덤) 설정
         anim_dur = position_rng.uniform(3.0, 7.0)
         anim_del = position_rng.uniform(0.0, 5.0)
 
-        # ⭐ 수정된 부분: div 태그 style에 animation 속성 주입
         image_tags.append(
             f'<div class="gif-slot" style="justify-content:{horizontal};align-items:{vertical};'
             f'animation: floatY2K {anim_dur:.2f}s infinite ease-in-out {anim_del:.2f}s;">'
