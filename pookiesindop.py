@@ -143,10 +143,14 @@ st.markdown(
 )
 
 st.markdown(
-    '<div class="page-title">철학과 칭구들</div>',
+    '''
+    <div class="page-title">철학과 칭구들</div>
+    <audio autoplay loop>
+        <source src="bgm_trialforest.mp3" type="audio/mpeg">
+    </audio>
+    ''',
     unsafe_allow_html=True,
 )
-
 input_name = st.text_input("이름", placeholder="이름을 입력하세요").strip()
 if input_name:
     matched = df[df["_name"] == normalize_name(input_name)]
