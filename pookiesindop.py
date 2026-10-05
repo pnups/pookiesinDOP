@@ -59,11 +59,14 @@ if not {"name", "text", "image"}.issubset(df.columns):
 df = df.copy()
 df["_name"] = df["name"].map(normalize_name)
 
-background = ""
-wallpaper = IMAGE_DIR / "chiikawa.png"
-if wallpaper.is_file():
-    encoded = base64.b64encode(wallpaper.read_bytes()).decode("ascii")
-    background = f'background-image: url("data:image/png;base64,{encoded}") !important;'
+
+    background = """
+    background-color: #00ff00 !important;
+    background-image: 
+        linear-gradient(transparent 90%, rgba(0, 100, 0, 0.5) 90%),
+        linear-gradient(90deg, transparent 90%, rgba(0, 100, 0, 0.5) 90%) !important;
+    background-size: 30px 30px !important;
+"""
 
 st.markdown(
     dedent("""
