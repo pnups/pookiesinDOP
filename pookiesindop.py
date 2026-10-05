@@ -114,11 +114,11 @@ st.markdown(
     <style>
     /* ⭐ 추가된 부분: 둥둥 떠다니는 애니메이션 움직임 정의 */
     @keyframes floatY2K {{
-        0% { transform: translate(0px, 0px); }
-        33% { transform: translate(12px, -15px); }
-        66% { transform: translate(-10px, 12px); }
-        100% { transform: translate(0px, 0px); }
-    }
+        0% {{ transform: translate(0px, 0px); }}
+        33% {{ transform: translate(12px, -15px); }}
+        66% {{ transform: translate(-10px, 12px); }}
+        100% {{ transform: translate(0px, 0px); }}
+    }}
 
     .stApp {{
         {background_rule}
