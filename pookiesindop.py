@@ -124,17 +124,17 @@ st.markdown(
     f"""
     <style>
     /* 어비 푸딩체 불러오기 */
-    @font-face {
-        font-family: 'UhBeePudding';
-        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_five@1.0/UhBeePudding.woff') format('woff');
-        font-weight: normal;
-        font-style: normal;
-    }
-    
-    /* 앱 전체 폰트 적용 */
-    html, body, [class*="css"], [class*="st-"], p, div, label, input {
-        font-family: 'UhBeePudding', '휴먼매직체', 'HY엽서L', 'Comic Sans MS', sans-serif !important;
-    }
+        @font-face {{
+            font-family: 'UhBeePudding';
+            src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_five@1.0/UhBeePudding.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+        }}
+
+        /* 앱 전체 폰트 적용 */
+        html, body, [class*="css"], [class*="st-"], p, div, label, input {{
+            font-family: 'UhBeePudding', '휴먼매직체', 'HY엽서L', 'Comic Sans MS', sans-serif !important;
+        }}
     /* ⭐ 추가된 부분: 둥둥 떠다니는 애니메이션 움직임 정의 */
     @keyframes floatY2K {{
         0% {{ transform: translate(0px, 0px); }}
