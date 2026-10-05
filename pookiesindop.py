@@ -142,17 +142,22 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# mp3 파일 경로 찾기 및 변환
+# 페이지 제목과 배경음악
+title_html = '<div class="page-title">철학과 칭구들</div>'
+audio_html = ""
+
 audio_path = Path(__file__).resolve().parent / "bgm_trialforest.mp3"
 if audio_path.is_file():
     audio_base64 = base64.b64encode(audio_path.read_bytes()).decode("ascii")
-    audio_html = f'''
+    audio_html = f"""
     <audio autoplay loop controls>
         <source src="data:audio/mpeg;base64,{audio_base64}" type="audio/mpeg">
     </audio>
-    '''
-st.markdown(title_html + audio_html, unsafe_allow_html=True)input_name = st.text_input("이름", placeholder="이름을 입력하세요").strip()
+    """
 
+st.markdown(title_html + audio_html, unsafe_allow_html=True)
+
+input_name = st.text_input("이름", placeholder="이름을 입력하세요").strip()
 if input_name:
     matched = df[df["_name"] == normalize_name(input_name)]
     if matched.empty:
