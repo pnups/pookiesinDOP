@@ -1,12 +1,16 @@
 import base64
 import html
+import os
 import random
+import re
 import unicodedata
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
+from google.auth.transport.requests import AuthorizedSession
+from google.oauth2.service_account import Credentials
 
 # ⭐ 카카오톡 공유 제목 / 웹 브라우저 탭 이름 변경 (무조건 최상단에 작성!)
 st.set_page_config(
@@ -16,8 +20,6 @@ st.set_page_config(
 
 ROOT_DIR = Path(__file__).resolve().parent
 IMAGE_DIR = ROOT_DIR / "images"
-SHEET_ID = "1pJjFiQIXqgd0Kldhuk1fN29Mhr9W_DN2GV22sk8d-JI"
-SHEET_URL = f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/export?format=csv"
 
 # GIF를 gifs/, bggifs/, 또는 images/ 폴더에 넣으면 콜라주에 포함됩니다.
 GIF_DIRS = (ROOT_DIR / "gifs", ROOT_DIR / "bggifs", IMAGE_DIR)
@@ -28,7 +30,43 @@ MAX_TOTAL_GIF_BYTES = 8_000_000
 
 @st.cache_data(ttl=10)
 def load_data():
-    return pd.read_csv(SHEET_URL, dtype=str, keep_default_na=False)
+    spreadsheet_id = os.environ["GOOGLE_SHEET_ID"].strip()
+    tab = os.environ["GOOGLE_SHEET_TAB"]
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", spreadsheet_id) or not tab.strip():
+        raise ValueError("Invalid spreadsheet configuration")
+
+    credentials = Credentials.from_service_account_file(
+        os.environ["GOOGLE_APPLICATION_CREDENTIALS"],
+        scopes=["https://www.googleapis.com/auth/spreadsheets.readonly"],
+    )
+    a1_range = "'" + tab.replace("'", "''") + "'"
+    url = (
+        f"https://sheets.googleapis.com/v4/spreadsheets/{spreadsheet_id}"
+        f"/values/{quote(a1_range, safe='')}"
+    )
+    with AuthorizedSession(credentials) as session:
+        response = session.get(
+            url, params={"valueRenderOption": "FORMATTED_VALUE"}, timeout=15
+        )
+        response.raise_for_status()
+        rows = response.json().get("values", [])
+
+    if not rows:
+        return pd.DataFrame()
+
+    required_columns = ("name", "text", "image")
+    header = rows[0]
+    if not all(column in header for column in required_columns):
+        return pd.DataFrame(columns=header)
+
+    indices = [header.index(column) for column in required_columns]
+    return pd.DataFrame(
+        [
+            [str(row[index]) if index < len(row) else "" for index in indices]
+            for row in rows[1:]
+        ],
+        columns=required_columns,
+    )
 
 
 def normalize_name(value):

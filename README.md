@@ -14,7 +14,7 @@
 
 ## 어떻게 만들었나요?
 
-검색 화면과 결과는 **Python · Streamlit**으로 만들었습니다. **pandas**로 Google Sheets의 CSV를 읽고, 이름 앞뒤 공백과 유니코드 표기를 정리한 뒤 일치하는 항목을 찾습니다. 웹앱은 **Render**에서 실행되고, 카카오톡에 붙여 넣을 미리보기 페이지는 **GitHub Pages**에서 따로 제공됩니다.
+검색 화면과 결과는 **Python · Streamlit**으로 만들었습니다. 서버가 읽기 전용 **Google Sheets API**로 데이터를 가져오고, 이름 앞뒤 공백과 유니코드 표기를 정리한 뒤 일치하는 항목을 찾습니다. 웹앱은 **Render**에서 실행되고, 카카오톡에 붙여 넣을 미리보기 페이지는 **GitHub Pages**에서 따로 제공됩니다.
 
 | 경로 | 역할 |
 | --- | --- |
@@ -33,7 +33,21 @@ python -m pip install -r requirements.txt
 python -m streamlit run pookiesindop.py
 ```
 
-자체 데이터를 쓰려면 `pookiesindop.py`의 `SHEET_ID`를 바꾸고, 서버가 CSV를 읽을 수 있는 시트에 아래 열을 만드세요.
+### Google Sheets 연결
+
+1. Google Cloud에서 Google Sheets API를 활성화한 뒤 서비스 계정을 준비하세요.
+2. Google 시트의 일반 액세스는 **제한됨**으로 설정하고, 서비스 계정 이메일에 **뷰어** 권한을 주세요. 기존에 시트를 웹에 게시했다면 게시도 중지하세요.
+3. 다음 환경변수를 설정한 다음 앱을 실행하세요. 시트 ID와 서비스 계정 JSON 파일은 저장소에 올리지 마세요.
+
+| 환경변수 | 값 |
+| --- | --- |
+| `GOOGLE_SHEET_ID` | 스프레드시트 주소에서 `/d/`와 다음 `/` 사이의 값 |
+| `GOOGLE_SHEET_TAB` | 데이터를 담은 하단 탭 이름 |
+| `GOOGLE_APPLICATION_CREDENTIALS` | 서비스 계정 JSON 파일 경로. Render에서 Secret File 이름을 `google-sheets.json`으로 정했다면 `/etc/secrets/google-sheets.json` |
+
+기존 사이트를 전환할 때는 Render에 위 값을 먼저 설정하고 검색이 되는지 확인한 뒤, 시트의 일반 액세스를 제한하세요.
+
+시트 첫 행에는 다음 열 이름을 입력하세요.
 
 | 열 | 입력 내용 |
 | --- | --- |
